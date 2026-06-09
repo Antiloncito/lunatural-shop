@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunatural Shop | Cuidado Personal</title>
+    <style>
+        :root {
+            --verde-oliva: #4A5D4E;
+            --crema-suave: #F9F6F0;
+            --rosa-acento: #D4A373;
+            --texto-oscuro: #2C3531;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--crema-suave);
+            color: var(--texto-oscuro);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 500px;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            margin: 20px;
+        }
+        h1 {
+            color: var(--verde-oliva);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .badge {
+            background-color: var(--verde-oliva);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        input[type="text"], input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        button {
+            width: 100%;
+            background-color: var(--rosa-acento);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #C39262;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <span class="badge">Oferta Exclusiva</span>
+        <h1>Lunatural Shop</h1>
+        <p>Encuentra el arsenal perfecto para tu cuidado personal. Dale a tu piel, cabello y cuerpo el amor que merecen. Regístrate hoy y recibe un <strong>10% de descuento</strong> en tu primera compra.</p>
+        
+        <!-- Reemplaza la URL de abajo cuando tengas tu cuenta de Formspree -->
+        <form action="https://formspree.io" method="POST">
+            <input type="text" name="nombre" placeholder="Tu nombre" required>
+            <input type="email" name="correo" placeholder="Tu correo electrónico" required>
+            <button type="submit">¡Quiero mi 10% de descuento!</button>
+        </form>
+    </div>
+
+</body>
+</html>
