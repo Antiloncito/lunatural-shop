@@ -10,56 +10,81 @@
             --crema-suave: #F9F6F0;
             --rosa-acento: #D4A373;
             --texto-oscuro: #2C3531;
+            --blanco: #FFFFFF;
         }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--crema-suave);
             color: var(--texto-oscuro);
             margin: 0;
             padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
         }
-        .container {
+
+        /* --- SECCIÓN PRINCIPAL (HERO) --- */
+        .hero {
+            display: flex;
+            flex-direction: column; /* Móvil por defecto: una columna */
+            min-height: 80vh;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            box-sizing: border-box;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-text {
+            padding: 20px;
+            text-align: center;
             max-width: 500px;
-            background: white;
+        }
+
+        .hero-form {
+            background: var(--blanco);
             padding: 40px;
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            text-align: center;
-            margin: 20px;
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
         }
+
+        /* --- ELEMENTOS DE TEXTO Y FORMULARIO --- */
         h1 {
             color: var(--verde-oliva);
-            font-size: 1.8rem;
-            margin-bottom: 10px;
+            font-size: 2.2rem;
+            margin-top: 0;
         }
+
         p {
-            font-size: 1rem;
-            line-height: 1.5;
-            color: #666;
-            margin-bottom: 30px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #555;
         }
+
         .badge {
             background-color: var(--verde-oliva);
             color: white;
-            padding: 5px 15px;
+            padding: 6px 16px;
             border-radius: 20px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             display: inline-block;
             margin-bottom: 15px;
+            font-weight: bold;
         }
+
         input[type="text"], input[type="email"] {
             width: 100%;
-            padding: 12px;
+            padding: 14px;
             margin-bottom: 15px;
             border: 1px solid #ddd;
             border-radius: 6px;
             box-sizing: border-box;
             font-size: 1rem;
+            background-color: #FAFAFA;
         }
+
         button {
             width: 100%;
             background-color: var(--rosa-acento);
@@ -72,25 +97,120 @@
             cursor: pointer;
             transition: background 0.3s;
         }
+
         button:hover {
             background-color: #C39262;
+        }
+
+        /* --- SECCIÓN DE CATEGORÍAS (EL ARSENAL) --- */
+        .categories-section {
+            background-color: var(--blanco);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .categories-section h2 {
+            color: var(--verde-oliva);
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+        }
+
+        .grid-categories {
+            display: grid;
+            grid-template-columns: 1fr; /* Móvil: 1 columna */
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--crema-suave);
+            padding: 30px;
+            border-radius: 8px;
+            border-top: 4px solid var(--verde-oliva);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin: 0 0 10px 0;
+            color: var(--verde-oliva);
+        }
+
+        /* --- CONFIGURACIÓN PARA ESCRITORIO (PANTALLAS GRANDES) --- */
+        @media (min-width: 768px) {
+            .hero {
+                flex-direction: row; /* Computadora: Dos columnas lado a lado */
+                justify-content: space-between;
+                gap: 50px;
+                padding: 60px 40px;
+            }
+
+            .hero-text {
+                text-align: left; /* Texto alineado a la izquierda */
+                max-width: 550px;
+            }
+
+            .grid-categories {
+                grid-template-columns: repeat(3, 1fr); /* Computadora: 3 columnas */
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <span class="badge">Oferta Exclusiva</span>
-        <h1>Lunatural Shop</h1>
-        <p>Encuentra el arsenal perfecto para tu cuidado personal. Dale a tu piel, cabello y cuerpo el amor que merecen. Regístrate hoy y recibe un <strong>10% de descuento</strong> en tu primera compra.</p>
-        
-        <!-- Reemplaza la URL de abajo cuando tengas tu cuenta de Formspree -->
-        <form action="https://formspree.io" method="POST">
-            <input type="text" name="nombre" placeholder="Tu nombre" required>
-            <input type="email" name="correo" placeholder="Tu correo electrónico" required>
-            <button type="submit">¡Quiero mi 10% de descuento!</button>
-        </form>
-    </div>
+    <!-- Bloque Superior Principal -->
+    <main class="hero">
+        <div class="hero-text">
+            <span class="badge">🎁 Beneficio de Bienvenida</span>
+            <h1>Lunatural Shop</h1>
+            <p>Encuentra el arsenal perfecto para tu cuidado personal. Dale a tu piel, cabello y cuerpo el amor que merecen con productos diseñados para resaltar tu bienestar natural.</p>
+            <p><strong>Únete hoy y asegura un 10% de descuento en tu primer pedido.</strong></p>
+        </div>
+
+        <div class="hero-form">
+            <!-- Reemplaza la URL de abajo cuando tengas tu cuenta de Formspree -->
+            <form action="https://formspree.io" method="POST">
+                <input type="text" name="nombre" placeholder="Tu nombre" required>
+                <input type="email" name="correo" placeholder="Tu correo electrónico" required>
+                <button type="submit">Reclamar mi 10% de desc.</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Nueva Sección: El Arsenal de Categorías -->
+    <section class="categories-section">
+        <h2>Explora Nuestro Arsenal de Cuidado</h2>
+        <div class="grid-categories">
+            
+            <div class="card">
+                <div class="card-icon">✨</div>
+                <h3>Línea Facial</h3>
+                <p>Sérums, mascarillas y limpiadores botánicos para que tu piel brille con luz propia todos los días.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🌿</div>
+                <h3>Línea Corporal</h3>
+                <p>Cremas hidratantes, exfoliantes y aceites naturales creados para consentir cada centímetro de tu cuerpo.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💆‍♀️</div>
+                <h3>Línea Capilar</h3>
+                <p>Shampoos libres de sulfatos y tratamientos intensivos para un cabello fuerte, sano y lleno de vida.</p>
+            </div>
+
+        </div>
+    </section>
 
 </body>
 </html>
